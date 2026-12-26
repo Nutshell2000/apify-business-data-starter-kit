@@ -1,10 +1,30 @@
 {
   "mcpServers": {
-    "apify-spellzcode": {
+    "apify-spellzcode-all": {
       "url": "https://mcp.apify.com/?actors=spellzcode/google-trends,spellzcode/sweden-company-register-lookup,spellzcode/sweden-new-companies-leads,spellzcode/eu-vat-number-validator-vies,spellzcode/eu-company-kyb-check,spellzcode/career-site-jobs-search,spellzcode/companies-hiring-now,spellzcode/linkedin-profile-data,spellzcode/sec-funding-rounds-tracker,spellzcode/website-tech-stack-detector",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }
+    },
+    "spellzcode-google-trends": {
+      "url": "https://spellzcode--google-trends.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    },
+    "spellzcode-bolagsverket-se": {
+      "url": "https://spellzcode--sweden-company-register-lookup.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    },
+    "spellzcode-eu-vat-vies": {
+      "url": "https://spellzcode--eu-vat-number-validator-vies.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    },
+    "spellzcode-eu-kyb": {
+      "url": "https://spellzcode--eu-company-kyb-check.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    },
+    "spellzcode-career-jobs": {
+      "url": "https://spellzcode--career-site-jobs-search.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
     }
   }
 }

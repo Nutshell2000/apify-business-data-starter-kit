@@ -57,7 +57,12 @@ python python/companies_hiring_now_leads.py
 
 ## 3. Claude Desktop / Cursor / Windsurf MCP Config (`mcp/`)
 
-Paste `mcp/claude-cursor-mcp.json` into your MCP client config and replace `YOUR_APIFY_TOKEN` with your Apify API token. Your AI assistant can immediately query Bolagsverket, EU VIES/sanctions, Google Trends, 311K+ career jobs, and SEC Form D filings natively.
+Paste `mcp/claude-cursor-mcp.json` into your MCP client config and replace `YOUR_APIFY_TOKEN` with your Apify API token. Five flagship Actors also run in **Apify Standby Mode** with direct low-latency Streamable HTTP `/mcp` endpoints:
+- `https://spellzcode--google-trends.apify.actor/mcp` (`get_google_trends`, `get_trending_searches`)
+- `https://spellzcode--sweden-company-register-lookup.apify.actor/mcp` (`lookup_swedish_company`)
+- `https://spellzcode--eu-vat-number-validator-vies.apify.actor/mcp` (`validate_eu_vat`)
+- `https://spellzcode--eu-company-kyb-check.apify.actor/mcp` (`check_eu_company`, `validate_iban`)
+- `https://spellzcode--career-site-jobs-search.apify.actor/mcp` (`search_career_site_jobs`)
 
 ## License
 
