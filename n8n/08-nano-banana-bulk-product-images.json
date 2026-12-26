@@ -1,0 +1,53 @@
+{
+  "name": "Bulk Product & Marketing Images with Nano Banana AI (SpellzCode Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spellzcode~nano-banana-ai-image-generator/run-sync-get-dataset-items?maxTotalChargeUsd=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.APIFY_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"prompts\": [\n    \"Minimalist ceramic coffee mug on warm oak table, soft morning light, studio product photo\",\n    \"Clean isometric flat-lay of a modern developer desk with notebook and coffee\"\n  ],\n  \"aspectRatio\": \"16:9\",\n  \"imagesPerPrompt\": 1\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-1",
+      "name": "Generate Bulk AI Images",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Nano Banana AI Image Generator (No API Key)\nActor: https://apify.com/spellzcode/nano-banana-ai-image-generator\nFee: $0.005/image + Google model cost pass-through. Refused prompts are free.",
+        "height": 160,
+        "width": 410
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Generate Bulk AI Images", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

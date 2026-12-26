@@ -20,6 +20,10 @@ Every Actor is **pay-per-result** (no monthly rental). Empty lookups, invalid in
 | LinkedIn Champion Job-Change Alerts (No Login) | [spellzcode/linkedin-job-change-tracker](https://apify.com/spellzcode/linkedin-job-change-tracker?utm_source=github&utm_medium=starter_kit&utm_campaign=readme) | $1.00 / 1K | [URL Cleaner](https://spellzcode-apps.revmesh2074.workers.dev/apify/linkedin-profile-enrichment-no-login/) |
 | SEC Form D Startup Funding Leads | [spellzcode/sec-funding-rounds-tracker](https://apify.com/spellzcode/sec-funding-rounds-tracker?utm_source=github&utm_medium=starter_kit&utm_campaign=readme) | $10.00 / 1K | [Filter Builder](https://spellzcode-apps.revmesh2074.workers.dev/apify/sec-form-d-startup-funding-api/) |
 | Website Tech Stack Detector (Technographics) | [spellzcode/website-tech-stack-detector](https://apify.com/spellzcode/website-tech-stack-detector?utm_source=github&utm_medium=starter_kit&utm_campaign=readme) | $3.00 / 1K | [Filter Builder](https://spellzcode-apps.revmesh2074.workers.dev/apify/sec-form-d-startup-funding-api/) |
+| Bulk Email Verifier & List Cleaner (DNS/MX) | [spellzcode/bulk-email-list-cleaner](https://apify.com/spellzcode/bulk-email-list-cleaner?utm_source=github&utm_medium=starter_kit&utm_campaign=readme) | $0.50 / 1K | [Email Pre-Cleaner](https://spellzcode-apps.revmesh2074.workers.dev/apify/bulk-email-verifier-cleaner/) |
+| Nano Banana AI Image Generator API (No Key) | [spellzcode/nano-banana-ai-image-generator](https://apify.com/spellzcode/nano-banana-ai-image-generator?utm_source=github&utm_medium=starter_kit&utm_campaign=readme) | $0.005 / img + model | [Prompt Builder](https://spellzcode-apps.revmesh2074.workers.dev/apify/nano-banana-ai-image-api/) |
+
+**Localized European tools & UK sponsor directory:** [Svenska (Bolagsverket)](https://spellzcode-apps.revmesh2074.workers.dev/apify/sv/bolagsverket-api/) · [Deutsch (USt-IdNr.)](https://spellzcode-apps.revmesh2074.workers.dev/apify/de/ust-id-bulk-pruefen/) · [Nederlands (BTW)](https://spellzcode-apps.revmesh2074.workers.dev/apify/nl/btw-nummer-bulk-controleren/) · [Français (TVA)](https://spellzcode-apps.revmesh2074.workers.dev/apify/fr/verifier-numero-tva-masse/) · [622 UK Licensed Visa Sponsors](https://spellzcode-apps.revmesh2074.workers.dev/apify/uk-visa-sponsor-jobs-sample/)
 
 ## 1. Ready-to-Import n8n Workflows (`n8n/`)
 
@@ -31,6 +35,8 @@ No community packages required — every workflow uses built-in n8n HTTP Request
 4. `n8n/04-companies-hiring-now-b2b-leads.json` — Daily B2B companies actively hiring target roles (with `monitorName` dedupe)
 5. `n8n/05-linkedin-champion-job-changes.json` — Weekly LinkedIn job-change detector for CRM champions (no cookies)
 6. `n8n/06-sec-form-d-funded-startups.json` — Daily newly funded US startups from SEC Form D filings
+7. `n8n/07-bulk-email-list-hygiene.json` — Bulk email list syntax, disposable, and DNS/MX verification (~10,000 free/mo)
+8. `n8n/08-nano-banana-bulk-product-images.json` — Batch AI product & marketing image generation (Nano Banana, no API key)
 
 **Setup in n8n (30 seconds):**
 1. Import any `.json` file from `n8n/` into n8n (`Workflows -> Import from File`).
