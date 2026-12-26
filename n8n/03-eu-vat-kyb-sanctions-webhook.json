@@ -1,0 +1,58 @@
+{
+  "name": "EU Supplier KYB, VIES VAT & Sanctions Webhook (SpellzCode Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eu-supplier-kyb",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Supplier Onboarding Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spellzcode~eu-company-kyb-check/run-sync-get-dataset-items?maxTotalChargeUsd=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.APIFY_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"companies\": [\"{{ $json.body.vatOrCompanyId || 'SE556703748501' }}\"],\n  \"checkRegister\": true,\n  \"checkVat\": true,\n  \"checkSanctions\": true,\n  \"checkLei\": true\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-1",
+      "name": "Run EU KYB + Sanctions Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Real-Time EU KYB & Sanctions Webhook\nActor: https://apify.com/spellzcode/eu-company-kyb-check\nChecks SE/NO/FI/FR registers + EU VIES + US/EU/UN/UK sanctions + LEI.\nCost: $0.02/company (row is free if any sanctions source fails).",
+        "height": 180,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Supplier Onboarding Webhook": {
+      "main": [[{ "node": "Run EU KYB + Sanctions Check", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

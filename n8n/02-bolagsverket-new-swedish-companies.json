@@ -1,0 +1,57 @@
+{
+  "name": "Bolagsverket Weekly New Swedish Companies to CRM (SpellzCode Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "triggerAtDay": [5], "triggerAtHour": 8 }]
+        }
+      },
+      "id": "trigger-1",
+      "name": "Every Friday 08:00 (After Thursday Refresh)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spellzcode~sweden-new-companies-leads/run-sync-get-dataset-items?maxTotalChargeUsd=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.APIFY_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"registeredLastDays\": 7,\n  \"legalForms\": [\"AB\"],\n  \"cities\": [\"STOCKHOLM\", \"GÖTEBORG\", \"MALMÖ\"],\n  \"onlyActive\": true,\n  \"onlyTaxActive\": true,\n  \"sortBy\": \"newest\",\n  \"maxResults\": 100\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-1",
+      "name": "Fetch New Swedish AB Companies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Weekly New Swedish Companies (Bolagsverket + SCB)\nActor: https://apify.com/spellzcode/sweden-new-companies-leads\nCost: $0.003/company ($0.30 for 100 leads).\nOfficial register refreshes every Thursday.",
+        "height": 170,
+        "width": 410
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Every Friday 08:00 (After Thursday Refresh)": {
+      "main": [[{ "node": "Fetch New Swedish AB Companies", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

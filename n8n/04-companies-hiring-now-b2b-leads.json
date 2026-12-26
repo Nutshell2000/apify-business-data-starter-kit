@@ -1,0 +1,57 @@
+{
+  "name": "Daily B2B Companies Hiring Target Roles (SpellzCode Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "triggerAtHour": 9 }]
+        }
+      },
+      "id": "trigger-1",
+      "name": "Every Day 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spellzcode~companies-hiring-now/run-sync-get-dataset-items?maxTotalChargeUsd=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.APIFY_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"hiringFor\": [\"Account Executive\", \"Sales Engineer\", \"RevOps\"],\n  \"locations\": [\"United States\", \"United Kingdom\"],\n  \"postedWithinDays\": 7,\n  \"minMatchingRoles\": 2,\n  \"maxCompanies\": 50,\n  \"monitorName\": \"n8n-daily-sales-hiring\"\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-1",
+      "name": "Find Companies Hiring Now",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "content": "## B2B Hiring-Signal Lead Alerts\nActor: https://apify.com/spellzcode/companies-hiring-now\n311K+ direct ATS jobs from 6,300+ career sites.\nmonitorName deduplicates across runs so you only get newly hiring companies.",
+        "height": 180,
+        "width": 410
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Every Day 09:00": {
+      "main": [[{ "node": "Find Companies Hiring Now", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

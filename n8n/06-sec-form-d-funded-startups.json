@@ -1,0 +1,57 @@
+{
+  "name": "Daily SEC Form D Funded Startups Pipeline (SpellzCode Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "triggerAtHour": 10 }]
+        }
+      },
+      "id": "trigger-1",
+      "name": "Every Day 10:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spellzcode~sec-funding-rounds-tracker/run-sync-get-dataset-items?maxTotalChargeUsd=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.APIFY_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"daysBack\": 7,\n  \"minAmountRaised\": 1000000,\n  \"foundedWithinFiveYearsOnly\": true,\n  \"includeInvestmentVehicles\": false,\n  \"maxCompanies\": 50,\n  \"monitorName\": \"n8n-daily-sec-form-d\"\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-1",
+      "name": "Fetch Newly Funded Startups",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Newly Funded US Startups (Official SEC EDGAR Form D)\nActor: https://apify.com/spellzcode/sec-funding-rounds-tracker\nCost: $0.01/funded company ($0.50 for 50 leads).\nExcludes VC/hedge funds automatically.",
+        "height": 170,
+        "width": 410
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Every Day 10:00": {
+      "main": [[{ "node": "Fetch Newly Funded Startups", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

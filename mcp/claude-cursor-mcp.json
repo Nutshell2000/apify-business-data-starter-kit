@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-spellzcode": {
+      "url": "https://mcp.apify.com/?actors=spellzcode/google-trends,spellzcode/sweden-company-register-lookup,spellzcode/sweden-new-companies-leads,spellzcode/eu-vat-number-validator-vies,spellzcode/eu-company-kyb-check,spellzcode/career-site-jobs-search,spellzcode/companies-hiring-now,spellzcode/linkedin-profile-data,spellzcode/sec-funding-rounds-tracker,spellzcode/website-tech-stack-detector",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}

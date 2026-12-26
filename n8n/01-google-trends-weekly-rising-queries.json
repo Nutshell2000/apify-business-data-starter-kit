@@ -1,0 +1,57 @@
+{
+  "name": "Google Trends Weekly Multi-Country Monitor (SpellzCode Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }]
+        }
+      },
+      "id": "trigger-1",
+      "name": "Every Monday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spellzcode~google-trends/run-sync-get-dataset-items?maxTotalChargeUsd=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.APIFY_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": [\"chatgpt\", \"claude\", \"gemini\"],\n  \"countries\": [\"US\", \"GB\", \"DE\"],\n  \"timeRange\": \"past-30-days\",\n  \"searchType\": \"web\",\n  \"includeRegions\": true,\n  \"includeRelatedQueries\": true\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-1",
+      "name": "Run Google Trends Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Google Trends Multi-Country Monitor\nActor: https://apify.com/spellzcode/google-trends\nCost: $0.002/report (~2,500 reports on Apify $5 free credit).\n\nSet APIFY_TOKEN in n8n env vars, then connect Google Sheets or Slack to the output.",
+        "height": 180,
+        "width": 400
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 80]
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00": {
+      "main": [[{ "node": "Run Google Trends Actor", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
